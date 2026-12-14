@@ -1,8 +1,8 @@
 class Writewake < Formula
   desc "SSD health and disk-write tracking for Apple silicon Macs"
   homepage "https://writewake.com"
-  url "https://github.com/glnarayanan/writewake/releases/download/v0.1.0/writewake-0.1.0-macos-arm64.zip"
-  sha256 "9225005d8face6947c9358df664a69389846b69c9697b1253454ace6f995e32e"
+  url "https://github.com/glnarayanan/writewake/releases/download/v0.1.1/writewake-0.1.1-macos-arm64.zip"
+  sha256 "7341e50a31c440014ef666ae26a96116e36d4534a88ec6c6bb4b862d52cba97b"
   license "MIT"
 
   depends_on arch: :arm64
