@@ -1,6 +1,6 @@
 # Harbor
 
-Homebrew tap for [Writewake](https://github.com/glnarayanan/writewake).
+Homebrew tap for [writewake](https://github.com/glnarayanan/writewake).
 
 ```sh
 brew install glnarayanan/harbor/writewake
