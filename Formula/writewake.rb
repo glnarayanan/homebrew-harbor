@@ -15,7 +15,7 @@ class Writewake < Formula
 
   def caveats
     <<~EOS
-      History lives in ~/Library/Application Support/Writewake and survives uninstall.
+      History lives in ~/Library/Application Support/writewake and survives uninstall.
       If you staged the experimental pilot agent (com.writewake.monitor), stop it first:
         launchctl bootout gui/$(id -u)/com.writewake.monitor
       Then start the background watcher:
