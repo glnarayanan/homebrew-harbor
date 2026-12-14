@@ -1,8 +1,8 @@
 class Writewake < Formula
   desc "SSD health and disk-write tracking for Apple silicon Macs"
   homepage "https://writewake.com"
-  url "https://github.com/glnarayanan/writewake/releases/download/v0.1.2/writewake-0.1.2-macos-arm64.zip"
-  sha256 "342bfb1d863846df5e55378ecf4c9a9e9c7ea0ce9fcdd1f87cb09422b7279a7e"
+  url "https://github.com/glnarayanan/writewake/releases/download/v0.1.3/writewake-0.1.3-macos-arm64.zip"
+  sha256 "6593da55ac54070ca8693b1257635f71417e268eb5d7fb35cff721358f587c35"
   license "MIT"
 
   depends_on arch: :arm64
@@ -24,10 +24,11 @@ class Writewake < Formula
   end
 
   service do
-    run [opt_bin/"writewake", "watch", "--quiet"]
+    run [opt_bin/"writewake", "watch", "--quiet", "--launchd"]
     environment_variables PATH: std_service_path_env
-    # Restart only after a crash. Clean stops and refusals (another watcher, storage limit) stay stopped.
-    keep_alive crashed: true
+    # --launchd exits 0 on refusals (another watcher, storage limit), so they stay stopped.
+    # It exits 75 after brew upgrade replaces the executable, and crashes exit nonzero: both restart.
+    keep_alive successful_exit: false
     process_type :background
     # No log file: Homebrew logs are world-readable, and watcher errors can name local paths.
   end
